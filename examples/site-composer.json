@@ -1,0 +1,18 @@
+{
+    "name": "example/my-xoops-site",
+    "description": "Template: a XOOPS 2.7 site managed as a Composer project. See docs/composer-module-distribution.md",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "xoops/module-installer-plugin": "^2.0",
+        "xoops/xwhoops": "^1.0"
+    },
+    "extra": {
+        "xoops_modules": "htdocs/modules"
+    },
+    "config": {
+        "allow-plugins": {
+            "xoops/module-installer-plugin": true
+        }
+    }
+}

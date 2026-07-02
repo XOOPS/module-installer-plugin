@@ -24,6 +24,10 @@ longer supported. For Composer 1 environments, continue to use the `1.x` release
   "must implement" error. `deactivate()` unregisters the installer.
 - Return type declarations (`getInstallPath(): string`, `supports(): bool`) and
   `declare(strict_types=1)` throughout.
+- `docs/composer-module-distribution.md` — a guide covering the site-owned and
+  standalone wiring models, module-author setup, and naming conventions.
+- `examples/site-composer.json` — a template for running a XOOPS 2.7 site as a
+  Composer project.
 
 ### Fixed
 - The install-path override now reads the documented `extra.xoops_modules` key.
