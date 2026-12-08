@@ -131,7 +131,7 @@ Notes:
   example assumes the layout `<site>/htdocs/modules`. If your `composer.json`
   lives inside the web root, use `"modules"` instead. If the key is omitted, the
   plugin falls back to the legacy `xoops_modules_path` key, then to
-  `./htdocs/modules`. The XOOPS 2.7 installer can write this value for you.
+  `./htdocs/modules`. Set the path in your site's Composer configuration.
 - **`allow-plugins`** is mandatory on Composer 2.2+. Without the entry, Composer
   refuses to run the plugin (or prompts interactively). Allow it once at the site
   and every module install is friction-free.

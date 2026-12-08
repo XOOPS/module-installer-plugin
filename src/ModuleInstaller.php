@@ -60,11 +60,13 @@ class ModuleInstaller extends LibraryInstaller
     /**
      * supports - determine if this installer handles a given package type.
      *
+     * Composer 2.0 and 2.2 declare the parent parameter without a type.
+     *
      * @param string $packageType package type name
      *
      * @return bool true if packageType is "xoops-module"
      */
-    public function supports(string $packageType): bool
+    public function supports($packageType): bool
     {
         return 'xoops-module' === $packageType;
     }

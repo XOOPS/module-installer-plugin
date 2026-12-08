@@ -22,6 +22,7 @@
         "psr-4": {"Xoops\\Composer\\": "src/"}
     },
     "extra": {
-        "class": "Xoops\\Composer\\ModuleInstallerPlugin"
+        "class": "Xoops\\Composer\\ModuleInstallerPlugin",
+        "plugin-modifies-install-path": true
     }
 }

@@ -5,6 +5,14 @@ All notable changes to `xoops/module-installer-plugin` are documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Load on older Composer 2 releases whose installer interface has an untyped
+  package-type parameter.
+- Declare that the plugin changes install paths so Composer can activate it
+  before resolving package destinations.
+
 ## [2.0.0] - 2026-07-02
 
 Port to the Composer 2 plugin API. This is a breaking release: Composer 1 is no

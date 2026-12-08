@@ -59,9 +59,10 @@ composer install                 # installs the plugin and any listed modules
 composer require xoops/xwhoops   # add a module later -> htdocs/modules/xwhoops
 ```
 
-The `extra.xoops_modules` path is relative to the site `composer.json`; normally
-the XOOPS installer sets it during installation. If it is not set, the plugin
-falls back to the legacy `xoops_modules_path` key, then to `./htdocs/modules`.
+Set `extra.xoops_modules` in the site's root `composer.json` if the module directory
+differs from `./htdocs/modules`. The plugin also accepts the legacy
+`xoops_modules_path` setting.
+
 On Composer 2.2+, the `allow-plugins` entry is required.
 
 Standalone installs
