@@ -1,0 +1,18 @@
+build:
+  environment:
+    php:
+      version: '8.2'
+  nodes:
+    analysis:
+      tests:
+        override:
+          - php-scrutinizer-run
+
+filter:
+  excluded_paths:
+    - 'examples/'
+  dependency_paths:
+    - 'vendor/'
+
+tools:
+  php_analyzer: true
