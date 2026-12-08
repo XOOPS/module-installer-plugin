@@ -1,11 +1,11 @@
 {
     "name": "example/my-xoops-site",
-    "description": "Template: a XOOPS 2.7 site managed as a Composer project. See docs/composer-module-distribution.md",
+    "description": "Offline site example using this plugin checkout and its bundled sample module.",
     "type": "project",
     "license": "GPL-2.0-or-later",
     "require": {
         "xoops/module-installer-plugin": "^2.0",
-        "xoops/xwhoops": "^1.0"
+        "example/composerexample": "^1.0"
     },
     "extra": {
         "xoops_modules": "htdocs/modules"
@@ -14,5 +14,30 @@
         "allow-plugins": {
             "xoops/module-installer-plugin": true
         }
-    }
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../module-installer-plugin",
+            "options": {
+                "symlink": false,
+                "versions": {
+                    "xoops/module-installer-plugin": "2.0.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "../module-installer-plugin/examples/composerexample",
+            "options": {
+                "symlink": false,
+                "versions": {
+                    "example/composerexample": "1.0.0"
+                }
+            }
+        },
+        {
+            "packagist.org": false
+        }
+    ]
 }

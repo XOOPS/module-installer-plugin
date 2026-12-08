@@ -29,6 +29,9 @@ class ModuleInstaller extends LibraryInstaller
      */
     private const DEFAULT_MODULES_PATH = './htdocs/modules';
 
+    /** @var array<string, string> Directory claims during this Composer command. */
+    private array $moduleOwners = [];
+
     /**
      * getInstallPath - resolve the install directory for a module package.
      *
@@ -39,22 +42,65 @@ class ModuleInstaller extends LibraryInstaller
      *
      * @param PackageInterface $package package being installed
      *
-     * @return string install path relative to composer.json
+     * @return string module installation path
+     * @throws \RuntimeException If another package claims the module directory.
      */
     public function getInstallPath(PackageInterface $package): string
     {
-        $parts    = explode('/', $package->getName());
-        $moduleId = end($parts);
+        $name = $package->getName();
+        $moduleId = basename($name);
+        $owner = $this->conflictingOwner($name, $moduleId);
+        if (null !== $owner) {
+            throw new \RuntimeException(sprintf(
+                'XOOPS module directory "%s" is claimed by both "%s" and "%s".',
+                $moduleId,
+                $owner,
+                $name,
+            ));
+        }
+        $this->moduleOwners[$moduleId] = $name;
 
-        $extra    = $this->composer->getPackage()->getExtra();
-        $basePath = self::DEFAULT_MODULES_PATH;
-        if (isset($extra['xoops_modules']) && is_string($extra['xoops_modules'])) {
-            $basePath = $extra['xoops_modules'];
-        } elseif (isset($extra['xoops_modules_path']) && is_string($extra['xoops_modules_path'])) {
-            $basePath = $extra['xoops_modules_path'];
+        return $this->modulesPath() . '/' . $moduleId;
+    }
+
+    private function modulesPath(): string
+    {
+        $extra = $this->composer->getPackage()->getExtra();
+        foreach (['xoops_modules', 'xoops_modules_path'] as $setting) {
+            $path = $extra[$setting] ?? null;
+            if (!is_string($path)) {
+                continue;
+            }
+            $path = rtrim(trim($path), '/\\');
+            if ('' !== $path && !preg_match('/^[a-z]:$/iD', $path)) {
+                return $path;
+            }
         }
 
-        return rtrim($basePath, '/') . '/' . $moduleId;
+        return self::DEFAULT_MODULES_PATH;
+    }
+
+    private function conflictingOwner(string $name, string $moduleId): ?string
+    {
+        $owner = $this->moduleOwners[$moduleId] ?? $name;
+        if ($owner !== $name) {
+            return $owner;
+        }
+
+        $packages = $this->composer->getRepositoryManager()->getLocalRepository()->getPackages();
+        $locker = $this->composer->getLocker();
+        if ($locker->isLocked()) {
+            $packages = array_merge($packages, $locker->getLockedRepository(true)->getPackages());
+        }
+        foreach ($packages as $candidate) {
+            if ($this->supports($candidate->getType())
+                && $name !== $candidate->getName()
+                && $moduleId === basename($candidate->getName())) {
+                return $candidate->getName();
+            }
+        }
+
+        return null;
     }
 
     /**

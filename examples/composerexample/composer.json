@@ -1,0 +1,6 @@
+{
+    "name": "example/composerexample",
+    "description": "Sample XOOPS module for the local Composer installer example.",
+    "type": "xoops-module",
+    "license": "GPL-2.0-or-later"
+}

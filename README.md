@@ -14,9 +14,9 @@ A module opts in by declaring `"type": "xoops-module"` in its `composer.json`:
 
 ```json
 {
-    "name": "xoops/xwhoops",
+    "name": "example/composerexample",
     "type": "xoops-module",
-    "description": "Whoops error handler for XOOPS 2.7",
+    "description": "An example XOOPS module",
     "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.2"
@@ -24,24 +24,22 @@ A module opts in by declaring `"type": "xoops-module"` in its `composer.json`:
 }
 ```
 
-The package is installed into a subdirectory named for the part after the vendor
-slash, so `xoops/xwhoops` installs to `htdocs/modules/xwhoops`. That segment
-becomes the module **dirname** — keep it canonical, and do not encode a version
-in it (name it `xoops/xwhoops`, not `xoops/xwhoops27`).
+Composer installs `example/composerexample` into `htdocs/modules/composerexample`.
+The part after the vendor slash becomes the module **dirname**. Use the canonical
+dirname without a version suffix. Each dirname can belong to only one Composer
+package in a project.
 
 Setting up a site (recommended)
 -------------------------------
 
 Treat the XOOPS site as a Composer project. Its root `composer.json` requires this
 plugin once, sets the modules path, and allow-lists the plugin — then any
-`xoops-module` package installs to the right place. A minimal template is provided
-in [`examples/site-composer.json`](examples/site-composer.json):
+`xoops-module` package installs to the right place. A site that uses the published installer can start with:
 
 ```json
 {
     "require": {
-        "xoops/module-installer-plugin": "^2.0",
-        "xoops/xwhoops": "^1.0"
+        "xoops/module-installer-plugin": "^2.0"
     },
     "extra": {
         "xoops_modules": "htdocs/modules"
@@ -55,21 +53,41 @@ in [`examples/site-composer.json`](examples/site-composer.json):
 ```
 
 ```bash
-composer install                 # installs the plugin and any listed modules
-composer require xoops/xwhoops   # add a module later -> htdocs/modules/xwhoops
+composer install
+composer require vendor/module
 ```
+
+Replace `vendor/module` with a module available from a configured Composer repository.
 
 Set `extra.xoops_modules` in the site's root `composer.json` if the module directory
 differs from `./htdocs/modules`. The plugin also accepts the legacy
 `xoops_modules_path` setting.
 
+An empty or root-only path falls back to the next configured path or the default.
 On Composer 2.2+, the `allow-plugins` entry is required.
+
+Running the bundled example
+---------------------------
+
+From a checkout named `module-installer-plugin`, create a sibling site directory.
+The [example site manifest](examples/site-composer.json) uses this checkout and
+its [sample module](examples/composerexample) as local repositories.
+
+```bash
+mkdir ../xoops-composer-demo
+cp examples/site-composer.json ../xoops-composer-demo/composer.json
+cd ../xoops-composer-demo
+composer install
+```
+
+The sample lands in `htdocs/modules/composerexample`. If you rename the checkout,
+adjust both repository paths in the copied manifest.
 
 Standalone installs
 -------------------
 
-If you want `composer require xoops/xwhoops` to work without first setting up the
-site, a module may instead require the plugin itself (`"xoops/module-installer-plugin": "^2.0"`).
+A module can bring in the installer when added with `composer require` by declaring
+`"xoops/module-installer-plugin": "^2.0"` as a dependency.
 This couples the module to the plugin's PHP floor and is generally not
 recommended — see the [guide](docs/composer-module-distribution.md#alternative-module-requires-the-plugin-standalone-composer-require)
 for the trade-offs.

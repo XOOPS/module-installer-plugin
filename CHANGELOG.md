@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Skip empty or filesystem-root installation path overrides.
+- Reject conflicting Composer packages that claim the same XOOPS module dirname.
+- Use local repositories and a bundled module in the runnable site example.
 - Load on older Composer 2 releases whose installer interface has an untyped
   package-type parameter.
 - Declare that the plugin changes install paths so Composer can activate it
