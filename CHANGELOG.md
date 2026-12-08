@@ -5,17 +5,6 @@ All notable changes to `xoops/module-installer-plugin` are documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Fixed
-- Skip empty or filesystem-root installation path overrides.
-- Reject conflicting Composer packages that claim the same XOOPS module dirname.
-- Use local repositories and a bundled module in the runnable site example.
-- Load on older Composer 2 releases whose installer interface has an untyped
-  package-type parameter.
-- Declare that the plugin changes install paths so Composer can activate it
-  before resolving package destinations.
-
 ## [2.0.0] - 2026-07-02
 
 Port to the Composer 2 plugin API. This is a breaking release: Composer 1 is no
@@ -37,14 +26,20 @@ longer supported. For Composer 1 environments, continue to use the `1.x` release
   `declare(strict_types=1)` throughout.
 - `docs/composer-module-distribution.md` — a guide covering the site-owned and
   standalone wiring models, module-author setup, and naming conventions.
-- `examples/site-composer.json` — a template for running a XOOPS 2.7 site as a
-  Composer project.
+- `examples/site-composer.json` and its bundled example module for trying the
+  Composer installer offline.
 
 ### Fixed
 - The install-path override now reads the documented `extra.xoops_modules` key.
   Earlier releases read an undocumented `xoops_modules_path` key, so the
   documented override silently had no effect. The legacy `xoops_modules_path`
   key is still honoured as a fallback, then `./htdocs/modules`.
+- Skip empty or filesystem-root installation path overrides.
+- Reject conflicting Composer packages that claim the same XOOPS module dirname.
+- Load on older Composer 2 releases whose installer interface has an untyped
+  package-type parameter.
+- Declare that the plugin changes install paths so Composer can activate it
+  before resolving package destinations.
 
 ## [1.1.0] - 2019-02-20
 

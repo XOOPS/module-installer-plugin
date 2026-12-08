@@ -1,0 +1,17 @@
+build:
+  environment:
+    php:
+      version: '8.2'
+  nodes:
+    analysis:
+      tests:
+        override:
+          - php-scrutinizer-run
+
+filter:
+  included_paths:
+    - 'src/'
+
+tools:
+  php_analyzer: true
+  php_code_sniffer: false
