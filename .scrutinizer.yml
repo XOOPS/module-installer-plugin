@@ -9,9 +9,9 @@ build:
           - php-scrutinizer-run
 
 filter:
-  included_paths:
-    - 'src/'
+  excluded_paths:
+    - 'examples/'
+    - 'vendor/'
 
 tools:
   php_analyzer: true
-  php_code_sniffer: false
