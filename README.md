@@ -3,7 +3,7 @@ module-installer-plugin
 
 This is a plugin for [Composer](https://getcomposer.org/) that allows XOOPS modules to be managed by Composer. It registers a custom `xoops-module` package type and stages those packages into a site's modules directory (`htdocs/modules/`) instead of `vendor/`. Managing XOOPS modules with Composer enables dependency management for modules, as modules can require other libraries, or even other modules.
 
-This release targets **Composer 2** and **PHP 8.2+** (XOOPS 2.7 and 2.8). For Composer 1 environments, use the `1.x` releases.
+This release targets **Composer 2** and **PHP 8.2+**. That is the minimum of the plugin and of XOOPS 2.7; XOOPS 2.8 itself needs PHP 8.4. For Composer 1 environments, use the `1.x` releases.
 
 > Composer only **stages** the module files. Installation and configuration are still done in the XOOPS admin control panel. See [`docs/composer-module-distribution.md`](docs/composer-module-distribution.md) for the full workflow, the two wiring models, and naming conventions.
 
