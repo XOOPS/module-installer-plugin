@@ -5,7 +5,7 @@ All notable changes to `xoops/module-installer-plugin` are documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0] - 2026-07-02
+## [2.0.0] - 2026-12-27
 
 Port to the Composer 2 plugin API. This is a breaking release: Composer 1 is no
 longer supported. For Composer 1 environments, continue to use the `1.x` releases.

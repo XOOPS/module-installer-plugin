@@ -1,6 +1,6 @@
-# Distributing and installing XOOPS 2.7 modules with Composer
+# Distributing and installing XOOPS modules with Composer
 
-This guide explains how to make a XOOPS 2.7 module installable with Composer,
+This guide explains how to make a module for XOOPS 2.7 or 2.8 installable with Composer,
 and how to set up a XOOPS site so that `composer require vendor/module` stages
 the module into `htdocs/modules/`.
 
@@ -19,7 +19,7 @@ those packages into the site's modules directory instead of `vendor/`.
   admins run on shared hosting without a CLI, so the ZIP/admin workflow remains
   the primary channel.
 
-Requires **Composer 2** and **PHP 8.2+** (the XOOPS 2.7 line).
+Requires **Composer 2** and **PHP 8.2+**. XOOPS 2.8 itself needs PHP 8.4.
 
 ## Two roles
 
@@ -71,9 +71,17 @@ $modversion['min_xoops'] = '2.7.0';
 $modversion['min_php']   = '8.2';
 ```
 
-XOOPS enforces those at activation time, so an incompatible build cannot be
-activated even if it is fetched. Version differentiation is metadata — never the
-name.
+XOOPS does not refuse a module that asks for more than the site has. It shows both
+values on the first page of the module's administration, and XOOPS 2.8 also warns
+before the module is installed or updated. The administrator decides. Version
+differentiation is metadata — never the name.
+
+### Do not require the libraries of XOOPS
+
+XOOPS ships XMF and, since 2.8, ModuleTools. Do not list `xoops/xmf` or
+`xoops/moduletools` under `require`: Composer would put a second copy into the
+`vendor` folder of the site, and the two can clash. Put them under `require-dev` if
+your tests need them, and ask for the right core with `min_xoops`.
 
 ### Recommended naming
 
@@ -94,7 +102,7 @@ A site using the published installer can start with this `composer.json`:
 ```json
 {
     "name": "example/my-xoops-site",
-    "description": "A XOOPS 2.7 site managed as a Composer project",
+    "description": "A XOOPS site managed as a Composer project",
     "require": {
         "xoops/module-installer-plugin": "^2.0"
     },
@@ -170,5 +178,6 @@ you specifically need to promote.
 - Run `composer` from the **site root**, or `extra.xoops_modules` will resolve
   against the wrong directory.
 - The package name's last segment must equal the module **dirname**.
-- Declare `min_xoops` / `min_php` in `xoops_version.php` — Composer does not
-  enforce core compatibility; XOOPS does.
+- Declare `min_xoops` / `min_php` in `xoops_version.php`. Composer does not know the
+  version of XOOPS, and XOOPS warns but does not refuse.
+- Do not require `xoops/xmf` or `xoops/moduletools`: XOOPS brings its own copy.
